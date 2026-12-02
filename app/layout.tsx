@@ -5,6 +5,9 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
+// Served from the main site: this app sits behind Vercel's bot challenge, which blocks preview crawlers.
+const OG_IMAGE = "https://dardanex.com/og-dardanex.jpg?v=2";
+
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
@@ -18,13 +21,13 @@ export const metadata: Metadata = {
     url: "https://dardanex-audit.dardanex.com",
     siteName: "Dardanex",
     type: "website",
-    images: [{ url: "/og-dardanex.jpg", width: 1200, height: 630, alt: "Dardanex · Web Design & Cybersecurity" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Dardanex · Web Design & Cybersecurity" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Dardanex Speed Audit",
     description: "How fast is your website? Free PageSpeed & Core Web Vitals audit.",
-    images: ["/og-dardanex.jpg"],
+    images: [OG_IMAGE],
   },
   icons: {
     icon: [
