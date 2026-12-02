@@ -85,7 +85,7 @@ export function LeadGate({ audit, onUnlock }: Props) {
   ];
 
   return (
-    <section className="card animate-fade-up overflow-hidden" aria-labelledby={`${id}-title`}>
+    <section className="card animate-fade-up overflow-hidden" style={{ animationDelay: "0.3s" }} aria-labelledby={`${id}-title`}>
       <div className="grid lg:grid-cols-[1fr_1.05fr]">
         {/* Blurred preview */}
         <div className="relative min-h-[260px] overflow-hidden border-b border-white/5 bg-ink-900/60 p-6 lg:border-b-0 lg:border-r sm:p-8">
@@ -219,7 +219,7 @@ export function LeadGate({ audit, onUnlock }: Props) {
                 onChange={(e) => set("consent", e.target.checked)}
                 aria-invalid={!!errors.consent}
                 aria-describedby={errors.consent ? `${id}-consent-err` : undefined}
-                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-white/20 bg-ink-900 accent-[#E0B800]"
+                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-white/20 bg-ink-900 accent-[#00D14A]"
               />
               <span>
                 {t.gate.consent}{" "}

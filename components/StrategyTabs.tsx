@@ -16,7 +16,7 @@ export function StrategyTabs({ value, onChange }: { value: Strategy; onChange: (
           aria-selected={value === s}
           onClick={() => onChange(s)}
           className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-            value === s ? "bg-white text-ink-950" : "text-zinc-300 hover:text-white"
+            value === s ? "bg-brand text-ink-950 shadow-[0_0_20px_-4px_rgba(0,209,74,0.6)]" : "text-zinc-300 hover:text-white"
           }`}
         >
           {s === "mobile" ? t.results.mobile : t.results.desktop}

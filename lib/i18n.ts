@@ -22,6 +22,7 @@ const en = {
     placeholder: "yourwebsite.com",
     button: "Run Free Audit",
     powered: "Powered by Google PageSpeed Insights · Mobile + Desktop · No signup needed",
+    features: ["Mobile + Desktop", "Core Web Vitals", "Results in ~30 s"],
   },
   loading: {
     title: "Auditing {host}",
@@ -188,6 +189,7 @@ const sq: Dictionary = {
     placeholder: "faqjajuaj.com",
     button: "Fillo auditimin falas",
     powered: "Mundësuar nga Google PageSpeed Insights · Celular + Desktop · Pa regjistrim",
+    features: ["Celular + Desktop", "Core Web Vitals", "Rezultate në ~30 s"],
   },
   loading: {
     title: "Po auditohet {host}",
@@ -354,6 +356,7 @@ const de: Dictionary = {
     placeholder: "ihrewebsite.de",
     button: "Kostenlos testen",
     powered: "Basierend auf Google PageSpeed Insights · Mobil + Desktop · Ohne Anmeldung",
+    features: ["Mobil + Desktop", "Core Web Vitals", "Ergebnis in ~30 s"],
   },
   loading: {
     title: "{host} wird analysiert",

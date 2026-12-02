@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { I18nProvider } from "@/components/I18nProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Splash, SPLASH_SCRIPT } from "@/components/Splash";
 import "./globals.css";
 
 // Served from the main site: this app sits behind Vercel's bot challenge, which blocks preview crawlers.
@@ -40,15 +41,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080A",
+  themeColor: "#050806",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    // suppressHydrationWarning: the splash script may add a class to <html> before React hydrates.
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-ink-950 font-sans text-zinc-100 antialiased">
+        <Splash />
         <I18nProvider>
           <div className="flex min-h-screen flex-col">
             <Header />

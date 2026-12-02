@@ -2,13 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Animatable angle for the rotating gradient borders. */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
 @layer base {
   html {
     color-scheme: dark;
   }
 
+  ::selection {
+    background: rgba(0, 209, 74, 0.35);
+    color: #fff;
+  }
+
+  /* Hero entrance animations wait for the splash to fade (0s when it's skipped). */
+  :root {
+    --intro: 0.8s;
+  }
+  .no-splash {
+    --intro: 0s;
+  }
+  .no-splash #splash {
+    display: none;
+  }
+
   :focus-visible {
-    outline: 2px solid #e0b800;
+    outline: 2px solid #00d14a;
     outline-offset: 2px;
   }
 
@@ -26,22 +55,70 @@
 
 @layer components {
   .card {
-    @apply rounded-3xl border border-white/[0.07] bg-ink-800 shadow-xl shadow-black/20;
+    @apply rounded-3xl border border-white/[0.07] bg-ink-800/90 shadow-xl shadow-black/30 backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-brand/5;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-semibold text-ink-950 transition
-      hover:bg-brand-hover active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand px-6 py-3 font-semibold text-ink-950
+      shadow-[0_0_0_0_rgba(0,209,74,0)] transition duration-300
+      hover:bg-brand-hover hover:shadow-[0_8px_30px_-6px_rgba(0,209,74,0.55)] active:translate-y-px
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* Light sweep across primary buttons on hover. */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
   }
 
   .btn-ghost {
     @apply inline-flex items-center justify-center rounded-xl border border-white/10 px-4 py-2 text-sm font-medium text-zinc-200 transition
-      hover:border-white/25 hover:text-white;
+      hover:border-brand/40 hover:text-white;
   }
 
   .input {
     @apply w-full rounded-xl border border-white/10 bg-ink-900 px-4 py-3 text-white placeholder:text-zinc-500 transition
-      focus:border-brand/70 focus:outline-none focus:ring-2 focus:ring-brand/30
+      focus:border-brand/70 focus:outline-none focus:ring-2 focus:ring-brand/25
       aria-[invalid=true]:border-score-poor/70;
+  }
+
+  /* Rotating green gradient border (used on the URL box and the CTA). */
+  .glow-border {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--angle), transparent 0deg, #00d14a 60deg, transparent 140deg, transparent 220deg, #019d44 300deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: border-spin 5s linear infinite;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-white to-brand bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }

@@ -15,10 +15,10 @@ interface Props {
 }
 
 const BAR_COLORS: Record<string, string> = {
-  script: "#E0B800",
-  image: "#22D37A",
-  stylesheet: "#5AA9FF",
-  font: "#C084FC",
+  script: "#00D14A",
+  image: "#38BDF8",
+  stylesheet: "#A78BFA",
+  font: "#F472B6",
   document: "#FFA53D",
   media: "#FF5A4E",
   other: "#71717A",
@@ -32,13 +32,13 @@ export function FullReport({ report, name, strategy, onStrategy }: Props) {
 
   return (
     <div className="space-y-6">
-      <div className="card flex animate-fade-up flex-col gap-4 border-brand/30 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="card card-hover flex animate-fade-up flex-col gap-4 border-brand/30 p-6 sm:flex-row sm:items-center sm:justify-between" style={{ animationDelay: "0.00s" }}>
         <p className="font-semibold text-white">{f(t.report.unlocked, { name })}</p>
         <StrategyTabs value={strategy} onChange={onStrategy} />
       </div>
 
       {/* Recommendations */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.10s" }}>
         <h3 className="text-xl font-bold text-white">{t.report.recsTitle}</h3>
         <p className="mb-5 mt-1 text-sm text-zinc-400">{t.report.recsSubtitle}</p>
         <ol className="grid gap-3 md:grid-cols-2">
@@ -53,7 +53,7 @@ export function FullReport({ report, name, strategy, onStrategy }: Props) {
       </section>
 
       {/* All opportunities */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.20s" }}>
         <h3 className="mb-5 text-xl font-bold text-white">
           {t.report.allOpps} <span className="text-zinc-500">({s.opportunities.length})</span>
         </h3>
@@ -69,7 +69,7 @@ export function FullReport({ report, name, strategy, onStrategy }: Props) {
       </section>
 
       {/* Diagnostics */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.30s" }}>
         <h3 className="mb-5 text-xl font-bold text-white">
           {t.report.diagnostics} <span className="text-zinc-500">({s.diagnostics.length})</span>
         </h3>
@@ -85,7 +85,7 @@ export function FullReport({ report, name, strategy, onStrategy }: Props) {
       </section>
 
       {/* Resource breakdown */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.40s" }}>
         <h3 className="mb-5 text-xl font-bold text-white">{t.report.resources}</h3>
         <dl className="mb-6 grid grid-cols-3 gap-3">
           {[
@@ -105,7 +105,7 @@ export function FullReport({ report, name, strategy, onStrategy }: Props) {
               <span className="text-zinc-300">{t.report.types[r.type]}</span>
               <span className="h-3 overflow-hidden rounded-full bg-white/5" aria-hidden="true">
                 <span
-                  className="block h-full rounded-full"
+                  className="block h-full origin-left animate-splash-bar rounded-full"
                   style={{ width: `${Math.max(2, (r.bytes / maxBytes) * 100)}%`, backgroundColor: BAR_COLORS[r.type] }}
                 />
               </span>

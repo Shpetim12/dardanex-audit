@@ -24,7 +24,7 @@ export function FreeResults({ audit, strategy, onStrategy, onReset }: Props) {
   return (
     <div className="space-y-6">
       {/* Scores */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.00s" }}>
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <p className="text-sm text-zinc-400">{t.results.title}</p>
@@ -36,14 +36,21 @@ export function FreeResults({ audit, strategy, onStrategy, onReset }: Props) {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2">
-          {(["mobile", "desktop"] as const).map((s) => (
-            <Gauge
+        <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
+          {(["mobile", "desktop"] as const).map((s, i) => (
+            <div
+              key={s}
+              className="relative animate-fade-up overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-900/60 px-4 py-7 transition duration-300 hover:border-brand/25"
+              style={{ animationDelay: `${0.1 + i * 0.12}s` }}
+            >
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/[0.07] blur-2xl" aria-hidden="true" />
+              <Gauge
               key={s}
               score={audit[s].score}
               label={`${s === "mobile" ? t.results.mobile : t.results.desktop}`}
               ariaLabel={`${t.results.performance} ${s === "mobile" ? t.results.mobile : t.results.desktop}: ${audit[s].score} / 100`}
             />
+            </div>
           ))}
         </div>
 
@@ -64,7 +71,7 @@ export function FreeResults({ audit, strategy, onStrategy, onReset }: Props) {
       </section>
 
       {/* Core Web Vitals */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.10s" }}>
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h3 className="text-xl font-bold text-white">{t.results.cwvTitle}</h3>
@@ -74,15 +81,15 @@ export function FreeResults({ audit, strategy, onStrategy, onReset }: Props) {
         </div>
 
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {current.metrics.map((m) => (
-            <MetricCard key={m.id} metric={m} />
+          {current.metrics.map((m, i) => (
+            <MetricCard key={`${strategy}-${m.id}`} metric={m} index={i} />
           ))}
         </ul>
         {usesTbt && <p className="mt-4 text-xs text-zinc-500">{t.results.tbtNote}</p>}
       </section>
 
       {/* Top opportunities */}
-      <section className="card animate-fade-up p-6 sm:p-8">
+      <section className="card card-hover animate-fade-up p-6 sm:p-8" style={{ animationDelay: "0.20s" }}>
         <h3 className="text-xl font-bold text-white">{t.results.oppTitle}</h3>
         <p className="mb-5 mt-1 text-sm text-zinc-400">{t.results.oppSubtitle}</p>
         {current.topOpportunities.length ? (
@@ -99,11 +106,14 @@ export function FreeResults({ audit, strategy, onStrategy, onReset }: Props) {
   );
 }
 
-function MetricCard({ metric }: { metric: Metric }) {
+function MetricCard({ metric, index }: { metric: Metric; index: number }) {
   const { t } = useI18n();
   const info = t.metrics[metric.id];
   return (
-    <li className="rounded-xl border border-white/5 bg-ink-900/60 p-4">
+    <li
+      className="animate-fade-up rounded-xl border border-white/5 bg-ink-900/60 p-4 transition duration-300 hover:border-brand/30 hover:bg-ink-900"
+      style={{ animationDelay: `${index * 0.06}s` }}
+    >
       <div className="mb-2 flex items-start justify-between gap-2">
         <span className="text-sm font-medium text-zinc-300">{info.name}</span>
         <span

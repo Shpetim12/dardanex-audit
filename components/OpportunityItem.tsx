@@ -19,11 +19,11 @@ export function FindingItem({ item, index }: { item: Opportunity | Diagnostic; i
   }
 
   return (
-    <li className="rounded-xl border border-white/5 bg-ink-900/60">
+    <li className="rounded-xl border border-white/5 bg-ink-900/60 transition duration-300 hover:border-brand/25">
       <details className="group">
         <summary className="flex cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
           {index !== undefined ? (
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
               {index + 1}
             </span>
           ) : (

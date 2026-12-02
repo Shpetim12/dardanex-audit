@@ -135,13 +135,31 @@ export function AuditApp() {
   return (
     <>
       {/* Hero */}
-      <section className={`mx-auto max-w-3xl text-center ${phase === "idle" ? "pt-16 sm:pt-24" : "pt-10 sm:pt-14"}`}>
-        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+      <section
+        className={`mx-auto max-w-3xl text-center transition-[padding] duration-500 ${phase === "idle" ? "pt-16 sm:pt-24" : "pt-10 sm:pt-14"}`}
+      >
+        <p
+          className="mb-5 inline-flex animate-fade-up items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand"
+          style={{ animationDelay: "calc(var(--intro) + 0s)" }}
+        >
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+          </span>
           {t.hero.eyebrow}
         </p>
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">{t.hero.title}</h1>
-        <p className="mx-auto mt-5 max-w-2xl text-base text-zinc-300 sm:text-lg">{t.hero.subtitle}</p>
+        <h1
+          className="text-gradient animate-fade-up pb-1 text-4xl font-extrabold tracking-tight sm:text-6xl"
+          style={{ animationDelay: "calc(var(--intro) + 0.08s)" }}
+        >
+          {t.hero.title}
+        </h1>
+        <p
+          className="mx-auto mt-5 max-w-2xl animate-fade-up text-base text-zinc-300 sm:text-lg"
+          style={{ animationDelay: "calc(var(--intro) + 0.16s)" }}
+        >
+          {t.hero.subtitle}
+        </p>
 
         <form
           noValidate
@@ -149,9 +167,10 @@ export function AuditApp() {
             e.preventDefault();
             void run(input);
           }}
-          className="mx-auto mt-9 max-w-2xl"
+          className="mx-auto mt-9 max-w-2xl animate-fade-up"
+          style={{ animationDelay: "calc(var(--intro) + 0.24s)" }}
         >
-          <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-ink-800 p-2 shadow-2xl shadow-black/40 focus-within:border-brand/60 sm:flex-row">
+          <div className="glow-border flex flex-col gap-3 rounded-2xl bg-ink-800/95 p-2 shadow-2xl shadow-brand/10 transition focus-within:shadow-brand/25 sm:flex-row">
             <label htmlFor="audit-url" className="sr-only">
               {t.hero.label}
             </label>
@@ -174,6 +193,13 @@ export function AuditApp() {
               className="min-w-0 flex-1 bg-transparent px-4 py-3 text-lg text-white placeholder:text-zinc-500 focus:outline-none"
             />
             <button type="submit" className="btn-primary px-7 py-3.5 text-base" disabled={phase === "loading"}>
+              {phase === "loading" ? (
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink-950 border-t-transparent" aria-hidden="true" />
+              ) : (
+                <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+                  <path d="M11.3 1.05a.75.75 0 0 1 .43.86L10.4 7.5h5.35a.75.75 0 0 1 .56 1.25l-7.5 8.5a.75.75 0 0 1-1.29-.66L8.85 11H3.5a.75.75 0 0 1-.56-1.25l7.5-8.5a.75.75 0 0 1 .86-.2Z" />
+                </svg>
+              )}
               {t.hero.button}
             </button>
           </div>
@@ -182,6 +208,23 @@ export function AuditApp() {
               {t.errors.invalid_url}
             </p>
           )}
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {t.hero.features.map((feature) => (
+              <li
+                key={feature}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300"
+              >
+                <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 text-brand" aria-hidden="true">
+                  <path
+                    fillRule="evenodd"
+                    d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
           <p className="mt-4 text-xs text-zinc-500">{t.hero.powered}</p>
         </form>
       </section>
@@ -192,8 +235,11 @@ export function AuditApp() {
 
         {phase === "error" && errorKey && (
           <div role="alert" className="card mx-auto max-w-xl animate-fade-up p-6 text-center sm:p-8">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-score-poor/15 text-score-poor" aria-hidden="true">
-              !
+            <div className="mx-auto mb-4 flex h-14 w-14 animate-pop-in items-center justify-center rounded-full bg-score-poor/15 text-score-poor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="h-7 w-7">
+                <path d="M12 8v5M12 16.5v.01" />
+                <circle cx="12" cy="12" r="9.5" />
+              </svg>
             </div>
             <p className="text-zinc-200">{t.errors[errorKey]}</p>
             {errorKey !== "rate_limited" && (
