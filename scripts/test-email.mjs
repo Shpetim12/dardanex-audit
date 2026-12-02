@@ -32,7 +32,7 @@ try {
     from: { name: SMTP_FROM_NAME || "Dardanex Speed Audit", address: SMTP_USER },
     to,
     subject: "Test: Dardanex Speed Audit notifications work",
-    text: "If you can read this, lead notifications from audit.dardanex.com will arrive in this inbox.",
+    text: "If you can read this, lead notifications from dardanex-audit.dardanex.com will arrive in this inbox.",
   });
   console.log(`✓ Test email sent to ${to.join(", ")} (id ${info.messageId})`);
   console.log("  Check the inbox (and spam folder).");

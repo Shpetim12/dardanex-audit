@@ -38,7 +38,7 @@ create index if not exists audit_leads_email_idx      on public.audit_leads (low
 alter table public.audit_leads enable row level security;
 
 comment on table public.audit_leads is
-  'Dardanex Speed Audit (audit.dardanex.com) leads. Server-side access only (service_role).';
+  'Dardanex Speed Audit (dardanex-audit.dardanex.com) leads. Server-side access only (service_role).';
 
 -- ---------------------------------------------------------------------
 -- Key/value cache used by the audit API

@@ -1,6 +1,6 @@
 # Dardanex Speed Audit
 
-Free website speed test with a lead gate, built for **audit.dardanex.com**.
+Free website speed test with a lead gate, built for **dardanex-audit.dardanex.com**.
 Next.js 14 (App Router) · TypeScript · Tailwind · Google PageSpeed Insights v5 · Supabase · (optional) SMTP / Resend email.
 
 This is a standalone project. It is **not** part of the dardanex.com repository. It only shares the
@@ -141,17 +141,17 @@ Other scripts: `npm run build` (production build), `npm start` (serve the build)
 4. **Deploy**: click **Deploy**, then test on the generated `*.vercel.app` URL using the steps in section 3.
 5. **Function duration**: `/api/audit` sets `maxDuration = 60`, which is the Hobby plan maximum. On Pro you can
    raise it in `app/api/audit/route.ts` if very slow sites time out.
-6. **Custom domain**: Vercel → Project → **Settings → Domains** → add `audit.dardanex.com`.
+6. **Custom domain**: Vercel → Project → **Settings → Domains** → add `dardanex-audit.dardanex.com`.
 7. **DNS**: at the DNS provider for dardanex.com, add:
 
    | Type | Name / Host | Value | TTL |
    | --- | --- | --- | --- |
-   | CNAME | `audit` | `cname.vercel-dns.com` | Auto / 3600 |
+   | CNAME | `dardanex-audit` | `cname.vercel-dns.com` | Auto / 3600 |
 
    (If dardanex.com's DNS is already managed by Vercel, the record is added automatically.)
    Wait until Vercel shows the domain as **Valid Configuration**. It issues the SSL certificate automatically.
-8. **Link from the main site** (optional): e.g. `https://audit.dardanex.com/?url=` in a CTA, or
-   `https://audit.dardanex.com/?lang=sq` for the Albanian version.
+8. **Link from the main site** (optional): e.g. `https://dardanex-audit.dardanex.com/?url=` in a CTA, or
+   `https://dardanex-audit.dardanex.com/?lang=sq` for the Albanian version.
 
 ---
 

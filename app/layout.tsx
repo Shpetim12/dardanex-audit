@@ -8,14 +8,14 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://audit.dardanex.com"),
+  metadataBase: new URL("https://dardanex-audit.dardanex.com"),
   title: "Dardanex Speed Audit · How fast is your website?",
   description:
     "Free website speed test by Dardanex. Get your Google PageSpeed score for mobile and desktop, Core Web Vitals and the top fixes in seconds.",
   openGraph: {
     title: "Dardanex Speed Audit",
     description: "How fast is your website? Free PageSpeed & Core Web Vitals audit.",
-    url: "https://audit.dardanex.com",
+    url: "https://dardanex-audit.dardanex.com",
     siteName: "Dardanex",
     type: "website",
     images: [{ url: "/og-dardanex.jpg", width: 1200, height: 630, alt: "Dardanex · Web Design & Cybersecurity" }],
